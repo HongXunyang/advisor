@@ -28,7 +28,7 @@ affiliations:
     index: 3
   - name: European Synchrotron Radiation Facility
     index: 4
-date: 15 January 2026
+date: 26 November 2026
 bibliography: paper.bib
 ---
 
@@ -50,7 +50,7 @@ ADVISOR was developed to address these workflow bottlenecks through a unified an
 
 # State of the field
 
-The mathematical framework for this conversion is well-established. The UB-matrix formalism [@busing1967] and subsequent developments [@lumsden2005] provide a solid theoretical foundation for determining crystal orientations from measured Bragg reflections, and converting between instrument angles and reciprocal-space coordinates. A few software packages implement these calculations. `SPEC` [@spec], `libhkl` [@libhkl], and `diffcalc` [@diffcalc] provide various capabilities for calculating diffractometer angle and determining crystal orientation. The libhkl library is also integrated into the BLISS beamline control framework [@bliss]. However, these packages are either not freely available (SPEC) or do not provide a user-friendly interface (`libhkl`, `diffcalc`). Moreover, they do not offer the possibility to implement special experimental configuration that limit the scattering geometry, and they do not offer the possibility to easily calculate the structure factors. ADVISOR complements these existing applications by focusing on an interactive, easy-to-use, and visualization-oriented graphical interface. It brings together crystal orientation determination, real-and-reciprocal space conversion and visualization, and accessibility assessment under experimental constraints, within a single application.
+The mathematical framework for this conversion is well-established. The UB-matrix formalism [@busing1967] and subsequent developments [@lumsden2005] provide a solid theoretical foundation for determining crystal orientations from measured Bragg reflections, and converting between instrument angles and reciprocal-space coordinates. `SPEC` [@spec], `libhkl` [@libhkl], and `diffcalc` [@diffcalc] provide established tools for diffractometer calculations and crystal orientation determination, including geometrical constraints. The `libhkl` library also provides a graphical interface and is integrated into BLISS [@bliss]. ADVISOR complements these tools through a standalone graphical workflow combining orientation determination, angle–momentum conversion, structure-factor visualization, and accessibility assessment. This approach allows users to explore experimental configurations without integrating the application into a beamline control system. 
 
 # Software design
 
@@ -92,7 +92,7 @@ The default orientation-finding (for UB matrix determination) algorithm is the B
 
 ## Architecture
 
-ADVISOR follows a domain-controller-view (or Model-view-controller) architecture: This separation allows the calculation routines to be imported and used independently of the GUI for scripting and automation. ADVISOR also follows a feature-oriented code structure: this allows for adding more modular features and functionalities in the future.
+ADVISOR follows a domain-controller-view architecture: This separation allows the calculation routines to be imported and used independently of the GUI for scripting and automation. ADVISOR also follows a feature-oriented code structure: this allows for adding more modular features and functionalities in the future.
 
 # Research impact statement
 
@@ -114,9 +114,9 @@ Planned developments include:
 
 # AI usage disclosure
 
-- **Tool use**: Codex 5.2; Claude Sonnet 3.5, 4, 4.5; GPT 5; They were used in the code development and the documentation.
+- **Tool use**: Claude Sonnet 3.5, 4, 4.5; ChatGPT 5, 5.2, 6.1 Sol; They were used in the code development, documentation and manuscript preparation.
 
-- **The nature and scope of assistance**: Claude Sonnet and GPT 5 assisted in writing code and debugging. Codex 5.2 were used in code restructuring. Claude Opus 4.5 and ChatGPT 5.2 assisted in drafting the documentation and the paper.
+- **The nature and scope of assistance**: Claude Sonnet and GPT 5 assisted in writing code and debugging. ChatGPT 5.2 were used in code restructuring. Claude Opus 4.5 and ChatGPT 5.2 assisted in drafting the documentation and the paper. ChatGPT 6.1 Sol assisted in the final paper review.
 
 - **Confirmation of review**: The authors have reviewed, edited, and validated all AI-assisted outputs and made the core design decisions.
 

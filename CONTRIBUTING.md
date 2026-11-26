@@ -33,11 +33,9 @@ push and pull request via `.github/workflows/tests.yml`.
 
 ## Project architecture
 
-Before making non-trivial changes, please read:
-
-- `CLAUDE.md` — high-level project overview, commands, and architecture summary.
-- `.cursor/rules/folder-structure.mdc` — folder layout conventions.
-- `.cursor/rules/code-logic.mdc` — data flow and calculation algorithm details.
+Before making non-trivial changes, please read the
+[feature development guide](docs/feature_development.md) for the project
+architecture, folder layout, and steps for adding features.
 
 The codebase follows a strict **Domain → Controller → UI** layering, both
 globally and per-feature (`advisor/features/<name>/{domain,controller(s),ui}`).
@@ -46,9 +44,9 @@ Domain-layer code must not import PyQt5 or import across features — see
 feature.
 
 If your change modifies folder structure, calculation algorithms, or
-backend/frontend data contracts, please update the relevant `.cursor/rules/*.mdc`
-file (and `CLAUDE.md` if it documents the same convention) in the same pull
-request, so these stay accurate for the next contributor.
+backend/frontend data contracts, please update the relevant public developer
+documentation in the same pull request, so it stays accurate for the next
+contributor.
 
 ## Submitting changes
 
